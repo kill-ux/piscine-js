@@ -8,4 +8,4 @@ const planets = {
     uranus:  84.016846 ,
     neptune:  164.79132 ,
 }
-const dogYears = (name,age) =>  ((age / 31557600) * 7 * planets[name]).toFixed(2)
+const dogYears = (name,age) =>  parseFloat(((age / 31557600) * 7 * planets[name]).toFixed(2))
