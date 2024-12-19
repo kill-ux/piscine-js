@@ -1,6 +1,6 @@
 is.num = n => typeof n === "number"
 is.nan = n => Number.isNaN(n)
-is.strn = n => typeof n === "string"
+is.str = n => typeof n === "string"
 is.bool = n => typeof n === "boolean"
 is.undef = n => typeof n === "undefined"
 is.def = n => typeof n !== "undefined"
