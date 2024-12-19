@@ -5,7 +5,7 @@ is.bool = n => typeof n === "boolean"
 is.undef = n => typeof n === "undefined"
 is.def = n => typeof n !== "undefined"
 is.arr = n => Array.isArray(n)
-is.obj = n => typeof n === "object" && !Array.isArray(n) ? true : false
-is.fun = n => typeof n == "function"
+is.obj = n => typeof n === "object" && n !== null;
+is.fun = n => typeof n === "function"
 is.truthy = n => n && true ? true : false
 is.falsy = n => n && true ? false : true
