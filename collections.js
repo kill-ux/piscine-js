@@ -26,4 +26,4 @@ const superTypeOf = (obj) =>
       : obj.add !== undefined
       ? "Set"
       : "Object"
-    : undefined;
+    : "undefined";
