@@ -21,9 +21,9 @@ const superTypeOf = (obj) =>
     : typeof obj === "object"
     ? Array.isArray(obj)
       ? "Array"
-      : n.get !== undefined
+      : obj.get !== undefined
       ? "Map"
-      : n.add !== undefined
+      : obj.add !== undefined
       ? "Set"
       : "Object"
     : undefined;
