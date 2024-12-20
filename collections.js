@@ -12,7 +12,7 @@ const strToObj = (n) => arrToObj(arrToObj(n));
 const superTypeOf = (obj) =>
   typeof obj === "number"
     ? "Number"
-    : obj === "string"
+    : typeof obj === "string"
     ? "String"
     : obj === null
     ? "null"
