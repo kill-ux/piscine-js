@@ -5,7 +5,7 @@ const setToStr = (n) => arrToStr(setToArr(n));
 const strToArr = (n) => n.split("");
 const strToSet = (n) => arrToSet(strToArr(n));
 const mapToObj = (n) => Object.fromEntries(n);
-const objToArr = (n) => Object.entries(n);
+const objToArr = (n) => Object.values(n);
 const objToMap = (n) => new Map(Object.entries(n));
 const arrToObj = (n) => ({ ...n });
 const strToObj = (n) => arrToObj(arrToObj(n));
