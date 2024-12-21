@@ -62,14 +62,3 @@ const floor = (num) => {
     return fractionalPart >= 0.5 ? integerPart + 1 : integerPart;
   };
   
-  // Example usage
-  console.log(floor(5.7));      // 5
-  console.log(floor(-5.7));     // -6
-  console.log(ceil(5.2));       // 6
-  console.log(ceil(-5.2));      // -5
-  console.log(trunc(5.7));      // 5
-  console.log(trunc(-5.7));     // -5
-  console.log(round(5.5));      // 6
-  console.log(round(-5.5));     // -5
-  console.log(floor(1e308));    // 1e308
-  
