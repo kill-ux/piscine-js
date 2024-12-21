@@ -1,4 +1,7 @@
 const multiply = (a, b) => {
+  if (a == Infinity || b == Infinity) {
+    return Infinity;
+  }
   let res = 0;
   let sgin = false;
   if (a < 0) {
@@ -16,6 +19,12 @@ const multiply = (a, b) => {
 };
 
 const divide = (a, b) => {
+  if (a == Infinity || b == Infinity) {
+    return 0;
+  }
+  if (b == 0) {
+    return Infinity;
+  }
   let count = 0;
   while (a - b >= 0) {
     count++;
@@ -25,6 +34,12 @@ const divide = (a, b) => {
 };
 
 const modulo = (a, b) => {
+  if (b == 0) {
+    return NaN;
+  }
+  if (a == Infinity) {
+    return NaN;
+  }
   let count = 0;
   while (a - b >= 0) {
     count++;
