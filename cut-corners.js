@@ -35,16 +35,16 @@ const ceil = (num) => {
   return num;
 };
 
-// const trunc = (num) => {
-//   if (num === Infinity) {
-//     return num;
-//   }
-//   if (num > 0) {
-//     return floor(num);
-//   } else {
-//     return ceil(num);
-//   }
-// };
+const trunc = (num) => {
+  if (num === Infinity) {
+    return num;
+  }
+  if (num > 0) {
+    return floor(num);
+  } else {
+    return ceil(num);
+  }
+};
 
 // const round = (num) => {
 //   if (num === Infinity) {
