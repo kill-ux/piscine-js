@@ -1,5 +1,5 @@
 const floor = (num) => {
-  if (num == Infinity) {
+  if (num === Infinity) {
     return num;
   }
   if (num < 0) {
@@ -16,7 +16,7 @@ const floor = (num) => {
 };
 
 const ceil = (num) => {
-  if (num == Infinity) {
+  if (num === Infinity) {
     return num;
   }
   if (num < 0) {
@@ -36,6 +36,9 @@ const ceil = (num) => {
 };
 
 const trunc = (num) => {
+  if (num === Infinity) {
+    return num;
+  }
   if (num > 0) {
     return floor(num);
   } else {
@@ -44,7 +47,7 @@ const trunc = (num) => {
 };
 
 const round = (num) => {
-  if (num == Infinity) {
+  if (num === Infinity) {
     return num;
   }
   let old = Math.abs(num * 10);
