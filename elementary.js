@@ -18,20 +18,20 @@ const multiply = (a, b) => {
   return res;
 };
 
-// const divide = (a, b) => {
-//   if (a == Infinity || b == Infinity) {
-//     return 0;
-//   }
-//   if (b == 0) {
-//     return Infinity;
-//   }
-//   let count = 0;
-//   while (a - b >= 0) {
-//     count++;
-//     a = a - b;
-//   }
-//   return count;
-// };
+const divide = (a, b) => {
+  if (a == Infinity || b == Infinity) {
+    return 0;
+  }
+  if (b == 0) {
+    return Infinity;
+  }
+  let count = 0;
+  while (a - b >= 0) {
+    count++;
+    a = a - b;
+  }
+  return count;
+};
 
 // const modulo = (a, b) => {
 //   if (b == 0) {
