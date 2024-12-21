@@ -40,17 +40,16 @@ const ceil = (num) => {
   }
   return result === num ? result : result + 1;
 };
-
-// Other functions remain unchanged
 const trunc = (num) => {
   if (num === Infinity || num === -Infinity) {
     return num; // Handle infinity cases
   }
+
+  // Separate positive and negative cases
   if (num < 0) {
     let result = 0;
     let increment = 1;
 
-    // Dynamically scale increments for large numbers
     while (result - increment > num) {
       if (result - increment * 10 > num) {
         increment *= 10;
@@ -65,7 +64,6 @@ const trunc = (num) => {
     let result = 0;
     let increment = 1;
 
-    // Dynamically scale increments for large numbers
     while (result + increment <= num) {
       if (result + increment * 10 <= num) {
         increment *= 10;
@@ -78,6 +76,7 @@ const trunc = (num) => {
     return result;
   }
 };
+
 
 const round = (num) => {
   if (num === Infinity) {
