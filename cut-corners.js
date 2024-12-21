@@ -5,7 +5,6 @@ const floor = (num) => {
   let result = 0;
   let increment = 1;
 
-  // Scale the increments to handle large numbers efficiently
   while (result + increment <= num) {
     if (result + increment * 10 <= num) {
       increment *= 10;
@@ -28,7 +27,6 @@ const ceil = (num) => {
   let result = 0;
   let increment = 1;
 
-  // Scale the increments to handle large numbers efficiently
   while (result + increment < num) {
     if (result + increment * 10 <= num) {
       increment *= 10;
@@ -42,10 +40,9 @@ const ceil = (num) => {
 };
 const trunc = (num) => {
   if (num === Infinity || num === -Infinity) {
-    return num; // Handle infinity cases
+    return num; 
   }
 
-  // Separate positive and negative cases
   if (num < 0) {
     let result = 0;
     let increment = 1;
