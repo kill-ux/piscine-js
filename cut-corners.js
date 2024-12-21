@@ -35,37 +35,37 @@ const ceil = (num) => {
   return num;
 };
 
-const trunc = (num) => {
-  if (num === Infinity) {
-    return num;
-  }
-  if (num > 0) {
-    return floor(num);
-  } else {
-    return ceil(num);
-  }
-};
+// const trunc = (num) => {
+//   if (num === Infinity) {
+//     return num;
+//   }
+//   if (num > 0) {
+//     return floor(num);
+//   } else {
+//     return ceil(num);
+//   }
+// };
 
-const round = (num) => {
-  if (num === Infinity) {
-    return num;
-  }
-  let old = Math.abs(num * 10);
-  let after = 0;
-  while (old >= 0) {
-    after = old;
-    old -= 10;
-  }
-  if (num < 0) {
-    if (after < 5) {
-      return ceil(num);
-    } else {
-      return floor(num);
-    }
-  }
-  if (after < 5) {
-    return floor(num);
-  } else {
-    return ceil(num);
-  }
-};
+// const round = (num) => {
+//   if (num === Infinity) {
+//     return num;
+//   }
+//   let old = Math.abs(num * 10);
+//   let after = 0;
+//   while (old >= 0) {
+//     after = old;
+//     old -= 10;
+//   }
+//   if (num < 0) {
+//     if (after < 5) {
+//       return ceil(num);
+//     } else {
+//       return floor(num);
+//     }
+//   }
+//   if (after < 5) {
+//     return floor(num);
+//   } else {
+//     return ceil(num);
+//   }
+// };
