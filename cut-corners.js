@@ -46,16 +46,16 @@ const trunc = (num) => {
   }
 };
 
-// const round = (num) => {
-//   if (num === Infinity) {
-//     return num;
-//   }
-//   let old = Math.abs(num * 10);
-//   let after = 0;
-//   while (old >= 0) {
-//     after = old;
-//     old -= 10;
-//   }
+const round = (num) => {
+  if (num === Infinity) {
+    return num;
+  }
+  let old = Math.abs(num * 10);
+  let after = 0;
+  while (old >= 0) {
+    after = old;
+    old -= 10;
+  }
 //   if (num < 0) {
 //     if (after < 5) {
 //       return ceil(num);
@@ -63,9 +63,9 @@ const trunc = (num) => {
 //       return floor(num);
 //     }
 //   }
-//   if (after < 5) {
-//     return floor(num);
-//   } else {
-//     return ceil(num);
-//   }
-// };
+  if (after < 5) {
+    return floor(num);
+  } else {
+    return ceil(num);
+  }
+};
