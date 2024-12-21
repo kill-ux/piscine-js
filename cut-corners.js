@@ -1,89 +1,82 @@
 const floor = (num) => {
+  if (num > Number.MAX_SAFE_INTEGER) {
+    return num;
+  }
   if (num < 0) {
     return -ceil(-num);
   }
-  let result = 0;
-  let increment = 1;
-
-  while (result + increment <= num) {
-    if (result + increment * 10 <= num) {
-      increment *= 10;
-    } else if (result + increment <= num) {
-      result += increment;
-    } else {
-      increment /= 10;
-    }
+  let old = num * 10;
+  let after = 0;
+  while (old >= 0) {
+    after = old;
+    old -= 10;
   }
-  return result;
+  num = (num * 10 - after) / 10;
+  return num;
 };
 
 const ceil = (num) => {
+  if (num > Number.MAX_SAFE_INTEGER) {
+    return num;
+  }
   if (num === Infinity) {
     return num;
   }
   if (num < 0) {
     return -floor(-num);
   }
-  let result = 0;
-  let increment = 1;
-
-  while (result + increment < num) {
-    if (result + increment * 10 <= num) {
-      increment *= 10;
-    } else if (result + increment < num) {
-      result += increment;
-    } else {
-      increment /= 10;
-    }
+  let old = num * 10;
+  let after = 0;
+  while (old >= 0) {
+    after = old;
+    old -= 10;
   }
-  return result === num ? result : result + 1;
+  if (after == 0) {
+    return num;
+  }
+  num = (num * 10 + (10 - after)) / 10;
+  return num;
 };
+
 const trunc = (num) => {
-  if (num === Infinity || num === -Infinity) {
-    return num; 
+  if (num > Number.MAX_SAFE_INTEGER) {
+    return num;
   }
-
-  if (num < 0) {
-    let result = 0;
-    let increment = 1;
-
-    while (result - increment > num) {
-      if (result - increment * 10 > num) {
-        increment *= 10;
-      } else if (result - increment > num) {
-        result -= increment;
-      } else {
-        increment /= 10;
-      }
-    }
-    return result;
-  } else {
-    let result = 0;
-    let increment = 1;
-
-    while (result + increment <= num) {
-      if (result + increment * 10 <= num) {
-        increment *= 10;
-      } else if (result + increment <= num) {
-        result += increment;
-      } else {
-        increment /= 10;
-      }
-    }
-    return result;
-  }
-};
-
-
-const round = (num) => {
   if (num === Infinity) {
     return num;
   }
-  let integerPart = trunc(num);
-  let fractionalPart = num - integerPart;
-
-  if (num < 0) {
-    return fractionalPart <= -0.5 ? integerPart - 1 : integerPart;
+  if (num > 0) {
+    return floor(num);
+  } else {
+    return ceil(num);
   }
-  return fractionalPart >= 0.5 ? integerPart + 1 : integerPart;
 };
+
+const round = (num) => {
+  if (num > Number.MAX_SAFE_INTEGER) {
+    return num;
+  }
+  if (num === Infinity) {
+    return num;
+  }
+  let old = Math.abs(num * 10);
+  let after = 0;
+  while (old >= 0) {
+    after = old;
+    old -= 10;
+  }
+  if (num < 0) {
+    if (after < 5) {
+      return ceil(num);
+    } else {
+      return floor(num);
+    }
+  }
+  if (after < 5) {
+    return floor(num);
+  } else {
+    return ceil(num);
+  }
+};
+
+console.log(floor(100000000));
