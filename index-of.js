@@ -16,7 +16,7 @@ const lastIndexOf = (array, value, index) => {
     index = array.length;
   }
   let count = 0;
-  let res = 0;
+  let res = -1;
   for (let item of array) {
     if (count <= index) {
       if (item == value) {
@@ -25,17 +25,14 @@ const lastIndexOf = (array, value, index) => {
     }
     count++;
   }
-  if (res > 0) {
-    return res;
-  }
-  return -1;
+  return res;
 };
 
 const includes = (array, value) => {
   for (let item of array) {
     if (item == value) {
-      return true
+      return true;
     }
   }
-  return false
+  return false;
 };
