@@ -26,7 +26,11 @@ const split = (str, sep) => {
         k += str.slice(i, i + sep.length);
       }
       if (k == sep) {
-        tab[index] = str.slice(last + sep.length, i);
+        if (last == 0) {
+          tab[index] = str.slice(last, i);
+        } else {
+          tab[index] = str.slice(last + sep.length, i);
+        }
         index++;
         last = i;
         i = i + sep.length - 1;
