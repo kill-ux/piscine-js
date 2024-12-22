@@ -1,22 +1,22 @@
 const RNA = (str) => {
-  let res = "";
-  for (const item of str) {
-    if (item == "G") {
-      res += "C";
-    } else if (item == "C") {
-      res += "G";
-    } else if (item == "T") {
-      res += "A";
-    } else if (item == "A") {
-      res += "U";
-    }
-  }
-  return res
-};
-
-const DNA = (str) => {
     let res = "";
-    for (const item of str) {
+    for (let item of str) {
+      if (item == "G") {
+        res += "C";
+      } else if (item == "C") {
+        res += "G";
+      } else if (item == "T") {
+        res += "A";
+      } else if (item == "A") {
+        res += "U";
+      }
+    }
+    return res;
+  };
+  
+  const DNA = (str) => {
+    let res = "";
+    for (let item of str) {
       if (item == "C") {
         res += "G";
       } else if (item == "G") {
@@ -27,5 +27,7 @@ const DNA = (str) => {
         res += "A";
       }
     }
+    return res;
   };
+  
   
