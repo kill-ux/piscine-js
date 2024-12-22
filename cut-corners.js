@@ -1,36 +1,40 @@
-
 const floor = (num) => {
   if (num === Infinity) {
     return num;
   }
-  
+
   if (num < 0) {
     return -ceil(-num);
   }
-  let rest = num ;
+  let rest = num;
   let result = 0;
   while (rest >= 1) {
-    if (rest >= 10000000){
-        rest  = rest - 10000000
-        result += 10000000
-    }else if (rest >= 1000000){
-        rest  = rest -1000000
-        result += 1000000
-    }else if (rest >= 1000){
-        rest  = rest -1000
-        result += 1000
-    }else if(rest >= 100){ // 101.5
-        rest  = rest -100
-        result += 100 // 100
-    }else if(rest  >=  10){
-        rest  = rest -10
-        result += 10
-    }else if (rest < 10){
-        rest  = rest -1 // 0.5
-        result += 1 // 101
+    if (rest >= 10000000) {
+      rest = rest - 10000000;
+      result += 10000000;
+    } else if (rest >= 1000000) {
+      rest = rest - 1000000;
+      result += 1000000;
+    } else if (rest >= 1000) {
+      rest = rest - 1000;
+      result += 1000;
+    } else if (rest >= 100) {
+      // 101.5
+      rest = rest - 100;
+      result += 1000;
+    } else if (rest >= 100) {
+      // 101.5
+      rest = rest - 100;
+      result += result += 100; // 100
+    } else if (rest >= 10) {
+      rest = rest - 10;
+      result += 10;
+    } else if (rest < 10) {
+      rest = rest - 1; // 0.5
+      result += 1; // 101
     }
   }
-  return num-rest;
+  return num - rest;
 };
 
 const ceil = (num) => {
@@ -41,33 +45,27 @@ const ceil = (num) => {
   if (num < 0) {
     return -floor(-num);
   }
-  let rest = num ;
+  let rest = num;
   let result = 0;
   while (rest >= 1) {
-    if (rest >= 10000000){
-        rest  = rest - 10000000
-        result += 10000000
-    }else if (rest >= 1000000){
-        rest  = rest -1000000
-        result += 1000000
-    }else if (rest >= 1000){
-        rest  = rest -1000
-        result += 1000
-    }else if(rest >= 100){ // 101.5
-        rest  = rest -100
-        result += 100 // 100
-    }else if(rest  >=  10){
-        rest  = rest -10
-        result += 10
-    }else if (rest < 10){
-        rest  = rest -1 // 0.5
-        result += 1 // 101
+    if (rest >= 10000000) {
+      rest = rest - 10000000;
+    } else if (rest >= 1000000) {
+      rest = rest - 1000000;
+    } else if (rest >= 1000) {
+      rest = rest - 1000;
+    } else if (rest >= 100) {
+      rest = rest - 100;
+    } else if (rest >= 10) {
+      rest = rest - 10;
+    } else if (rest < 10) {
+      rest = rest - 1; // 0.5
     }
   }
-  if (rest === 0 ){
-    return num
+  if (rest === 0) {
+    return num;
   }
-  return num+ (1-rest);
+  return num + (1 - rest);
 };
 
 const trunc = (num) => {
@@ -87,26 +85,20 @@ const round = (num) => {
   }
 
   let rest = Math.abs(num);
-  let result = 0;
   while (rest >= 1) {
-    if (rest >= 10000000){
-        rest  = rest - 10000000
-        result += 10000000
-    }else if (rest >= 1000000){
-        rest  = rest -1000000
-        result += 1000000
-    }else if (rest >= 1000){
-        rest  = rest -1000
-        result += 1000
-    }else if(rest >= 100){ // 101.5
-        rest  = rest -100
-        result += 100 // 100
-    }else if(rest  >=  10){
-        rest  = rest -10
-        result += 10
-    }else if (rest < 10){
-        rest  = rest -1 // 0.5
-        result += 1 // 101
+    if (rest >= 10000000) {
+      rest = rest - 10000000;
+    } else if (rest >= 1000000) {
+      rest = rest - 1000000;
+    } else if (rest >= 1000) {
+      rest = rest - 1000;
+    } else if (rest >= 100) {
+      // 101.5
+      rest = rest - 100;
+    } else if (rest >= 10) {
+      rest = rest - 10;
+    } else if (rest < 10) {
+      rest = rest - 1; // 0.5
     }
   }
   if (num > 0) {
