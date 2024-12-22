@@ -1,66 +1,50 @@
-const join = (arr, sep) => {
-  if (sep == undefined) {
-    sep = ",";
-  }
-  let str = "";
-  let index = 0;
-  for (const item of arr) {
-    str += item;
-    if (index != arr.length - 1) {
-      str += sep;
-    }
-    index++;
-  }
-  return str;
-};
-
-const split = (str, sep) => {
-  let tab = [];
-  let index = 0;
-  if (sep.length > 1) {
-    //
-    let k = "";
-    let last = 0;
-    for (let i = 0; i < str.length; i++) {
-      if (sep.length > 1) {
-        k += str.slice(i, i + sep.length);
+const join = (arr, delim = ",") => {
+    let str = "";
+    for (let i of arr) {
+      str += i;
+      if (i !== arr[arr.length - 1]) {
+        str += delim;
       }
-      if (k == sep) {
-        if (last == 0) {
-          tab[index] = str.slice(last, i);
-        } else {
-          tab[index] = str.slice(last + sep.length, i);
+    }
+    return str;
+  };
+  
+  const split = (str, delim) => {
+    if (str === "") {
+      return [""];
+    }
+    let arr = [];
+    let arrIndex = 0;
+    let delimIndex = 0;
+    let endwithdelim = false;
+    if (delim !== "" && delim === str.substring(str.length - delim.length)) {
+      endwithdelim = true;
+    }
+    while (str.length > 0) {
+      if (delim !== "") {
+        delimIndex = str.indexOf(delim);
+  
+        if ((arrIndex === 0 && delimIndex === -1) || delim === undefined) {
+          return [str];
         }
-        index++;
-        last = i;
-        i = i + sep.length - 1;
-      }
-      k = "";
-    }
-    tab[index] = str.slice(last + sep.length);
-    return tab;
-    //
-  } else {
-    //
-    let s = "";
-    let skip = false;
-    for (const char of str) {
-      if (sep == "") {
-        tab[index] = char;
-        index++;
-        skip = true;
-      } else if (char == sep) {
-        tab[index] = s;
-        index++;
-        s = "";
+  
+        if (delimIndex === -1) {
+          arr[arrIndex] = str;
+          arrIndex++;
+          break;
+        }
+  
+        arr[arrIndex] = str.substring(0, delimIndex);
+        arrIndex++;
+        str = str.substring(delimIndex + delim.length);
       } else {
-        s += char;
+        arr[arrIndex] = str.substring(0, 1);
+        arrIndex++;
+        str = str.substring(1);
       }
     }
-    if (!skip) {
-      tab[index] = s;
+    if (endwithdelim) {
+      arr[arrIndex] = "";
     }
-    return tab;
-    //
-  }
-};
+    return arr;
+  };
