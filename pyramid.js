@@ -8,8 +8,13 @@ const pyramid = (str, num) => {
       a++;
     }
     a = 0;
-    while (a <= count*2) {
+    while (a <= count * 2) {
       s += str;
+      a++;
+    }
+    a = 0;
+    while (a <= num - count) {
+      s += " ";
       a++;
     }
     if (count + 1 != num) {
@@ -20,3 +25,4 @@ const pyramid = (str, num) => {
   return s;
 };
 
+console.log(pyramid("*", 5));
