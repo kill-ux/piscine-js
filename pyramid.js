@@ -3,18 +3,13 @@ const pyramid = (str, num) => {
   let s = "";
   while (count < num) {
     let a = 0;
-    while (a <= num - count) {
+    while (a < num - count - 1) {
       s += " ";
       a++;
     }
     a = 0;
     while (a <= count * 2) {
       s += str;
-      a++;
-    }
-    a = 0;
-    while (a <= num - count) {
-      s += " ";
       a++;
     }
     if (count + 1 != num) {
