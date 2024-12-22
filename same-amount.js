@@ -6,4 +6,3 @@ const sameAmount = (str, reg1, reg2) => {
   }
   return false;
 };
-
