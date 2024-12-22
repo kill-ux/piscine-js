@@ -24,10 +24,8 @@ const split = (str, sep) => {
     for (let i = 0; i < str.length; i++) {
       if (sep.length > 1) {
         k += str.slice(i, i + sep.length);
-        console.log(k, i);
       }
       if (k == sep) {
-        console.log("hh", str.slice(last + sep.length, i));
         tab[index] = str.slice(last + sep.length, i);
         index++;
         last = i;
