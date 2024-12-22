@@ -24,5 +24,3 @@ const pyramid = (str, num) => {
   }
   return s;
 };
-
-console.log(pyramid("*", 5));
