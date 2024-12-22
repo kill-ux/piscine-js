@@ -1,6 +1,6 @@
 const get = (src, path) => {
-  tab = path.split(".");
-  res = src;
+  let tab = path.split(".");
+  let res = src;
   for (let item of tab) {
     res = res[item];
     if (res == undefined) {
