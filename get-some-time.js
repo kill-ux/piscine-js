@@ -1,34 +1,26 @@
 const firstDayWeek = (week, year) => {
-  year = parseInt(year, 10);
-  const janFirst = new Date(year, 0, 1);
-  const janFirstDay = janFirst.getDay();
-  const firstMondayOffset = janFirstDay === 0 ? 1 : 8 - janFirstDay;
+  let yearCopy = year;
+  year = +(year);
+  const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+  const daysInMonths = [31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const firstDayOfYear = new Date(year, 0, 1);
+  firstDayOfYear.setFullYear(+year)
+  const firstWeekOffset = firstDayOfYear.getDay() === 0 ? 6 : firstDayOfYear.getDay() - 1;
 
-  const firstMonday = new Date(year, 0, firstMondayOffset);
-  console.log(firstMonday);
-
-  const targetDate = new Date(firstMonday);
-  targetDate.setDate(firstMonday.getDate() + (week - 1) * 7 - 6);
-  console.log(targetDate);
-
-  if (targetDate < janFirst) {
-    return `01-01-${year}`;
+  const days = (week - 1) * 7 - firstWeekOffset + 1;
+  let month = 0;
+  let day = days;
+  while (day > daysInMonths[month]) {
+    day -= daysInMonths[month];
+    month++;
   }
-
-  // Format the date as dd-mm-yyyy
-  const day = String(targetDate.getDate()).padStart(2, "0");
-  const month = String(targetDate.getMonth() + 1).padStart(2, "0");
-  return `${day}-${month}-${targetDate.getFullYear()}`;
+  if (day < 10) {
+    day = "0" + day;
+  }
+  if ((month) < 9) {
+    month = "0" + (month + 1);
+  } else {
+    month++
+  }
+  return days > 0 ? day + "-" + month + "-" + yearCopy : "01-01-" + yearCopy;
 };
-
-console.log(firstDayWeek(1, "1000")); // '01-01-1000'
-
-console.log(firstDayWeek(52, "1000")); // '22-12-1000'
-
-console.log(firstDayWeek(2, "0001")); // '08-01-0001'
-
-console.log(firstDayWeek(43, "1983")); // '17-10-1983'
-
-console.log(firstDayWeek(23, "0091")); // '04-06-0091'
-
-console.log(firstDayWeek(2, "2017")); // '02-01-2017'
