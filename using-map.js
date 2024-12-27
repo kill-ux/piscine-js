@@ -27,4 +27,4 @@ const trimTemp = arr => arr.map(e => ({ ...e, temperature: e.temperature.split("
  * @param {object[]}arr
  * @returns {string[]}
  */
-const tempForecasts = arr => arr.map(obj => `${fahrenheitToCelsius([trimTemp([obj])[0].temperature])}elsius in ${capitalize(obj.city)}, ${capitalize(obj.state)}`)
+const tempForecasts = arr => arr.map(obj => `${fahrenheitToCelsius([trimTemp([obj])[0].temperature])}elsius in ${upperCasingStates([obj.city])[0]}, ${upperCasingStates([obj.state])[0]}`)
