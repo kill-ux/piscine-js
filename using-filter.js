@@ -35,3 +35,4 @@ const multiFilter = arr => arr.filter(e => filterShortStateName([e.capital]).len
     filter5Vowels([e.tag], 1).length != 0 &&
     e.region !== "South"
 )
+
