@@ -21,7 +21,7 @@ const fahrenheitToCelsius = arr => arr.map(F => Math.floor((F.split('°F')[0] - 
  * @param {object[]}arr
  * @returns {string[]}
  */
-const trimTemp = arr => arr.map(e => ({ ...e, temperature: e.temperature.trim() }))
+const trimTemp = arr => arr.map(e => ({ ...e, temperature: e.temperature.split(" ").join("") }))
 
 /**
  * @param {object[]}arr
