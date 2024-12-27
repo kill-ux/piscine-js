@@ -4,14 +4,14 @@
  * @param {Function} func
  */
 const every = (arr, func) => {
-    let go = true
-    arr.forEach((e) => {
-        if (!func(e)) {
-            go = false
+    for (let element of arr) {
+        if (!func(element)) {
+            return false
         }
-    })
-    return go
+    };
+    return true
 }
+
 
 /**
  * 
@@ -19,13 +19,12 @@ const every = (arr, func) => {
  * @param {Function} func
  */
 const some = (arr, func) => {
-    let go = false
-    arr.forEach((e) => {
-        if (func(e)) {
-            go = true
+    for (let element of arr) {
+        if (func(element)) {
+            return true
         }
-    })
-    return go
+    }
+    return false
 }
 
 /**
@@ -34,4 +33,3 @@ const some = (arr, func) => {
  * @param {Function} func
  */
 const none = (arr, func) => !some(arr, func)
-
