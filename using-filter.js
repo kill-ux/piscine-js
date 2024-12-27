@@ -29,7 +29,7 @@ const filter5Vowels = (arr, num = 5) => arr.filter(e => e.match(new RegExp(regV,
  * @param {string[]}arr
  * @returns {array}
  */
-const filter1DistinctVowel = arr => arr.filter(e => e.match(new RegExp(regV, 'gi')) != null && new Set(e.match(new RegExp(regV, 'gi'))).size == 1)
+const filter1DistinctVowel = arr => arr.filter(e => e.toLowerCase().match(new RegExp(regV, 'gi')) != null && new Set(e.toLowerCase().match(new RegExp(regV, 'gi'))).size == 1)
 
 
 /**
@@ -41,55 +41,3 @@ const multiFilter = arr => arr.filter(e => filterShortStateName([e.capital]).len
     filter5Vowels([e.tag], 1).length != 0 &&
     e.region !== "South"
 )
-
-let arr1 = ['Alabama', 'Alaska',
-    'Arizona',
-    'Arkansas',
-    'California',
-    'Colorado',
-    'Connecticut',
-    'Delaware',
-    'Florida',
-    'Georgia',
-    'Hawaii',
-    'Idaho',
-    'Illinois',
-    'Indiana',
-    'Iowa',
-    'Kansas',
-    'Kentucky',
-    'Louisiana',
-    'Maine',
-    'Maryland',
-    'Massachusetts',
-    'Michigan',
-    'Minnesota',
-    'Mississippi',
-    'Missouri',
-    'Montana',
-    'Nebraska',
-    'Nevada',
-    'New Hampshire',
-    'New Jersey',
-    'New Mexico',
-    'New York',
-    'North Carolina',
-    'North Dakota',
-    'Ohio',
-    'Oklahoma',
-    'Oregon',
-    'Pennsylvania',
-    'Rhode Island',
-    'South Carolina',
-    'South Dakota',
-    'Tennessee',
-    'Texas',
-    'Utah',
-    'Vermont',
-    'Virginia',
-    'Washington',
-    'West Virginia',
-    'Wisconsin',
-    'Wyoming',]
-
-console.log(filter1DistinctVowel(arr1))
