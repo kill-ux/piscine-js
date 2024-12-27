@@ -5,8 +5,9 @@
  * @param {Function} func 
  */
 const map = (arr, func) => {
-    arr.forEach((value, key) => arr[key] = func(value))
-    return arr
+    let res = []
+    arr.forEach((value, key) => res[key] = func(value))
+    return res
 }
 
 
@@ -26,11 +27,6 @@ const flatMap = (arr, func) => {
     })
     return res
 }
-
-
-
-
-
 
 
 
