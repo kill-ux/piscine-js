@@ -22,7 +22,7 @@ const flatMap = (arr, func) => {
     arr.forEach((value, key, newarr) => {
         res = [
             ...res,
-            ...func(value, key, newarr),
+            ...(Array.isArray(func(value, key, newarr)) ? func(value, key, newarr) : [func(value, key, newarr)]),
         ]
     })
     return res
