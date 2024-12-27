@@ -22,14 +22,14 @@ const filterStartVowel = arr => arr.filter(e => {
  * @param {int}num
  * @returns {array}
  */
-const filter5Vowels = (arr, num = 5) => arr.filter(e => e.match(new RegExp(regV,'g')) != null && e.match(regV).length >= num)
+const filter5Vowels = (arr, num = 5) => arr.filter(e => e.match(new RegExp(regV, 'gi')) != null && e.match(new RegExp(regV, 'gi')).length >= num)
 
 
 /**
  * @param {string[]}arr
  * @returns {array}
  */
-const filter1DistinctVowel = arr => arr.filter(e => e.match(new RegExp(regV,'g')) != null && new Set(e.match(regV)).size == 1)
+const filter1DistinctVowel = arr => arr.filter(e => e.match(new RegExp(regV, 'gi')) != null && new Set(e.match(new RegExp(regV, 'gi'))).size == 1)
 
 
 /**
