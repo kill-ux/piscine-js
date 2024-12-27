@@ -17,7 +17,10 @@ const fold = (arr, func, accumulator = 0) => {
  * @param {Function} func
  * @param {any} accumulator
  */
-const foldRight = (arr, func, accumulator = 0) => fold(arr.reverse(), func, accumulator)
+const foldRight = (arr, func, accumulator = 0) => {
+    let res = [...arr]
+    return fold(res.reverse(), func, accumulator)
+}
 
 
 /**
@@ -34,5 +37,3 @@ const reduce = (arr, func) => typeof arr[0] == "string" ? fold(arr, func, "") : 
  * @param {Function} func
  */
 const reduceRight = (arr, func) => typeof arr[0] == "string" ? foldRight(arr, func, "") : foldRight(arr, func)
-
-
