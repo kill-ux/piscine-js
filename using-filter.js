@@ -1,8 +1,9 @@
 /**
  * @param {string[]}arr
+ * @param {int}num
  * @returns {array}
  */
-const filterShortStateName = arr => arr.filter(e => e.length < 7)
+const filterShortStateName = (arr,num = 7) => arr.filter(e => e.length < num)
 
 const regV = /[aeiou]/i
 /**
@@ -36,8 +37,8 @@ const filter1DistinctVowel = arr => arr.filter(e => e.toLowerCase().match(new Re
  * @param {object[]}arr
  * @returns {array}
  */
-const multiFilter = arr => arr.filter(e => filterShortStateName([e.capital]).length != 0 &&
-    filterStartVowel([e.name]).length != 0 &&
+const multiFilter = arr => arr.filter(e => filterShortStateName([e.capital],8).length == 0 &&
+    filterStartVowel([e.name]).length == 0 &&
     filter5Vowels([e.tag], 1).length != 0 &&
     e.region !== "South"
 )
