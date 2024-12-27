@@ -4,26 +4,32 @@
  */
 const filterShortStateName = arr => arr.filter(e => e.length < 7)
 
-const regV = /[aeiou]/gi
+const regV = /[aeiou]/i
 /**
  * @param {string[]}arr
  * @returns {boolean}
  */
-const filterStartVowel = arr => arr.filter(e => regV.test(e))
+const filterStartVowel = arr => arr.filter(e => {
+    if (regV.test(e[0])) {
+        return true
+    } else {
+        return false
+    }
+})
 
 /**
  * @param {string[]}arr
  * @param {int}num
  * @returns {array}
  */
-const filter5Vowels = (arr, num = 5) => arr.filter(e => e.match(regV) != null && e.match(regV).length >= num)
+const filter5Vowels = (arr, num = 5) => arr.filter(e => e.match(new RegExp(regV,'g')) != null && e.match(regV).length >= num)
 
 
 /**
  * @param {string[]}arr
  * @returns {array}
  */
-const filter1DistinctVowel = arr => arr.filter(e => e.match(regV) != null && new Set(e.match(regV)).size == 1)
+const filter1DistinctVowel = arr => arr.filter(e => e.match(new RegExp(regV,'g')) != null && new Set(e.match(regV)).size == 1)
 
 
 /**
@@ -35,4 +41,3 @@ const multiFilter = arr => arr.filter(e => filterShortStateName([e.capital]).len
     filter5Vowels([e.tag], 1).length != 0 &&
     e.region !== "South"
 )
-
