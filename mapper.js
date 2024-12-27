@@ -22,7 +22,7 @@ const flatMap = (arr, func) => {
     arr.forEach((value, key) => {
         res = [
             ...res,
-            ...func(value),
+            ...func(value,key),
         ]
     })
     return res
