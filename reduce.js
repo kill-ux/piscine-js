@@ -6,7 +6,7 @@
  */
 const fold = (arr, func, accumulator = 0) => {
     arr.forEach((value, key, newarr) => {
-        accumulator = func(value, accumulator)
+        accumulator = func(accumulator, value)
     })
     return accumulator
 }
@@ -34,6 +34,5 @@ const reduce = (arr, func) => typeof arr[0] == "string" ? fold(arr, func, "") : 
  * @param {Function} func
  */
 const reduceRight = (arr, func) => typeof arr[0] == "string" ? foldRight(arr, func, "") : foldRight(arr, func)
-
 
 
