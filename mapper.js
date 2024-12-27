@@ -6,7 +6,7 @@
  */
 const map = (arr, func) => {
     let res = []
-    arr.forEach((value, key) => res[key] = func(value,key))
+    arr.forEach((value, key, newarr) => res[key] = func(value, key, newarr))
     return res
 }
 
@@ -19,10 +19,10 @@ const map = (arr, func) => {
  */
 const flatMap = (arr, func) => {
     let res = []
-    arr.forEach((value, key) => {
+    arr.forEach((value, key, newarr) => {
         res = [
             ...res,
-            ...func(value,key),
+            ...func(value, key, newarr),
         ]
     })
     return res
