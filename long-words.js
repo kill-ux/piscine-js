@@ -17,4 +17,4 @@ const oneLongWord = arr => arr.some((e) => e.length >= 10)
  * @param {string[]} arr 
  * @returns arr
  */
-const noLongWords = arr => arr.every((e) => e.length <= 7)
+const noLongWords = arr => arr.every((e) => e.length < 7)
