@@ -3,8 +3,8 @@
  * @param {[]} arr 
  * @param {Function} func
  */
-const every = (arr,func) => {
-    arr.forEach((e)=>{
+const every = (arr, func) => {
+    arr.forEach((e) => {
         if (!func(e)) {
             return false
         }
@@ -17,8 +17,8 @@ const every = (arr,func) => {
  * @param {[]} arr 
  * @param {Function} func
  */
-const some = (arr,func) => {
-    arr.forEach((e)=>{
+const some = (arr, func) => {
+    arr.forEach((e) => {
         if (func(e)) {
             return true
         }
@@ -31,6 +31,4 @@ const some = (arr,func) => {
  * @param {[]} arr 
  * @param {Function} func
  */
-const none = (arr,func) => {
-    return !some(arr,func)
-}
+const none = (arr, func) => !some(arr, func)
