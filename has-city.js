@@ -1,0 +1,1 @@
+const hasCity = (country,arr) => city => `${city} is ${city in arr ? "" : "not"} a city from {country}`
