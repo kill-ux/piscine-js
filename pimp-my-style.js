@@ -9,7 +9,6 @@ export const pimp = () => {
         }
     } else {
         if (btn.classList.length == 2) {
-            console.log(btn)
             btn.classList.remove("unpimp")
         } else {
             btn.classList.remove(styles[btn.classList.length - 3])
