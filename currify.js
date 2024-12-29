@@ -4,13 +4,13 @@
  * @returns {Function}
  */
 const currify = func => {
-    return function curried(...args) {
-        if (args.length >= func.length) {
-            return func(...args);
+    return function curried(...arg) {
+        if (arg.length >= func.length) {
+            return func(...arg)
         } else {
-            return (...args2) => {
-                args.push(...args2)
-                return curried(...args);
+            return (...arg2) => {
+                arg.push(...arg2)
+                return curried(...arg)
             }
         }
     }
