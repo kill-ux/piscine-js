@@ -29,8 +29,8 @@ export const pick = () => {
         axisY.setAttribute("y1", event.clientY);
         axisY.setAttribute("y2", event.clientY);
 
-        let x = Math.round(event.clientX) % 360; // Hue value, 0-360
-        let y = Math.round(event.clientY) % 100; // Luminosity value, 0-100
+        let x = Math.round(event.clientX) % 360 + 1; // Hue value, 0-360
+        let y = Math.round(event.clientY) % 100 + 1; // Luminosity value, 0-100
 
         hsl.textContent = `hsl(${x}, 50%, ${y}%)`;
         hue.textContent = `hue\n${x}`;
