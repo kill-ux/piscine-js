@@ -6,7 +6,7 @@ export const createCircle = () => {
         div.style.left = e.clientX - 25 + "px"
         div.style.top = e.clientY - 25 + "px"
         div.classList.add("circle", "move")
-        // div.style.pointerEvents = "none"
+        div.style.pointerEvents = "none"
         //
         let boxRect = document.getElementsByClassName("box")[0].getBoundingClientRect()
         console.log(e.clientX - 50, boxRect.right)
@@ -58,6 +58,8 @@ export const setBox = () => {
             if (isEntering) {
                 isInside = true;
                 lastCircle.style.backgroundColor = "var(--purple)";
+            } else {
+                lastCircle.style.backgroundColor = isInside ? "var(--purple)" : "white";
             }
             if (isInside && isEntering) {
                 lastCircle.classList.add("move");
