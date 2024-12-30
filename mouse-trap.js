@@ -6,8 +6,21 @@ export const createCircle = () => {
         div.style.left = e.clientX - 25 + "px"
         div.style.top = e.clientY - 25 + "px"
         div.classList.add("circle", "move")
-        div.style.backgroundColor = "white"
-        div.style.pointerEvents = "none"
+        // div.style.pointerEvents = "none"
+        //
+        let boxRect = document.getElementsByClassName("box")[0].getBoundingClientRect()
+        console.log(e.clientX - 50, boxRect.right)
+        const isEntering =
+            e.clientX - 25 > boxRect.left &&
+            e.clientY - 25 > boxRect.top &&
+            e.clientX - 50 < boxRect.right &&
+            e.clientY - 50 < boxRect.bottom;
+        if (isEntering) {
+            div.style.backgroundColor = "var(--purple)"
+        } else {
+            div.style.backgroundColor = "white"
+        }
+        //
         document.body.append(div)
         isInside = false
     })
