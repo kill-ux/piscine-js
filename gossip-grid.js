@@ -25,14 +25,14 @@ export const grid = () => {
     let range2 = document.createElement("input")
     range2.type = "range"
     range2.className = "range"
-    range2.id = "width"
+    range2.id = "fontSize"
     range2.min = "20"
     range2.max = "40"
 
     let range3 = document.createElement("input")
     range3.type = "range"
     range3.className = "range"
-    range3.id = "width"
+    range3.id = "background"
     range3.min = "20"
     range3.max = "75"
 
