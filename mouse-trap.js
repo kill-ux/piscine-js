@@ -13,8 +13,8 @@ export const createCircle = () => {
         const isEntering =
             e.clientX - 25 > boxRect.left &&
             e.clientY - 25 > boxRect.top &&
-            e.clientX - 50 < boxRect.right &&
-            e.clientY - 50 < boxRect.bottom;
+            e.clientX + 25 < boxRect.right &&
+            e.clientY + 25 < boxRect.bottom;
         if (isEntering) {
             div.style.backgroundColor = "var(--purple)"
         } else {
