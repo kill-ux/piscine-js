@@ -26,7 +26,7 @@ export const pick = () => {
         axisY.setAttribute("y1",event.clientY)
         axisY.setAttribute("y2",event.clientY)
         let x = Math.round(event.clientX) <= 360 ? Math.round(event.clientX) : Math.round(event.clientX) % 360
-        let y = Math.round(event.clientY) <= 100 ? Math.round(event.clientX) : Math.round(event.clientY) % 100
+        let y = Math.round(event.clientY) <= 100 ? Math.round(event.clientY) : Math.round(event.clientY) % 100
         hsl.textContent = `hsl(${x}, 50%, ${y}%)`
         hue.textContent = `hue\n${x}`
         luminosity.textContent = `${y}\nluminosity)`
