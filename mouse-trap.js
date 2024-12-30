@@ -50,10 +50,10 @@ export const setBox = () => {
             const lastCircle = circles[circles.length - 1];
             const circleRect = lastCircle.getBoundingClientRect();
             const isEntering =
-                circleRect.bottom + 1 < boxRect.bottom &&
+                circleRect.bottom + 2 < boxRect.bottom &&
                 circleRect.right + 1 < boxRect.right &&
                 circleRect.left - 1 > boxRect.left &&
-                circleRect.top - 1 > boxRect.top;
+                circleRect.top - 2 > boxRect.top;
             if (isEntering) {
                 isInside = true;
                 lastCircle.style.backgroundColor = "var(--purple)";
@@ -68,8 +68,8 @@ export const setBox = () => {
                     Math.min(boxRect.right - 50 - 1, e.clientX - 25 - 1)
                 )}px`;
                 lastCircle.style.top = `${Math.max(
-                    boxRect.top + 1,
-                    Math.min(boxRect.bottom - 50 - 1, e.clientY - 25 - 1)
+                    boxRect.top + 2,
+                    Math.min(boxRect.bottom - 50 - 2, e.clientY - 25 - 1)
                 )}px`;
             }
         }
