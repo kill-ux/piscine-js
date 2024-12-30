@@ -45,6 +45,8 @@ export const setBox = () => {
             if (isEntering) {
                 isInside = true;
                 lastCircle.style.backgroundColor = "var(--purple)";
+            } else {
+                lastCircle.style.backgroundColor = isInside ? "var(--purple)" : "white";
             }
             if (isInside && isEntering) {
                 lastCircle.classList.add("move");
