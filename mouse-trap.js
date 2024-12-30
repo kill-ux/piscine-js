@@ -1,81 +1,78 @@
 
-let isInside = false;
 export const createCircle = () => {
-    document.addEventListener("click", (e) => {
-        let div = document.createElement("div")
-        div.style.left = e.clientX - 25 + "px"
-        div.style.top = e.clientY - 25 + "px"
-        div.classList.add("circle", "move")
-        // div.style.pointerEvents = "none"
-        //
-        let boxRect = document.getElementsByClassName("box")[0].getBoundingClientRect()
-        console.log(e.clientX - 50, boxRect.right)
-        const isEntering =
-            e.clientX - 25 > boxRect.left &&
-            e.clientY - 25 > boxRect.top &&
-            e.clientX + 25 < boxRect.right &&
-            e.clientY + 25 < boxRect.bottom;
-        if (isEntering) {
-            div.style.backgroundColor = "var(--purple)"
-        } else {
-            div.style.backgroundColor = "white"
+    document.addEventListener("click", (event) => {
+        const lastCircle = document.querySelector(".move")
+        if (lastCircle !== null) {
+            lastCircle.classList.remove("move")
         }
-        //
-        document.body.append(div)
-        isInside = false
-    })
-}
+        const circle = document.createElement("div")
+        circle.classList = ["circle move"]
+        const boxInfo = document.querySelector(".box").getBoundingClientRect()
+        if (((event.clientY + 25) < Math.ceil(boxInfo.bottom - 1) && (event.clientY - 25) > Math.ceil(boxInfo.top + 1)) && ((event.clientX + 25) < Math.ceil(boxInfo.right - 1) && (event.clientX - 25) > Math.ceil(boxInfo.left + 1))) {
+            circle.style.background = "var(--purple)"
+        } else {
+            circle.style.background = "white"
 
+        }
+        circle.style.left = event.clientX - 25 + "px"
+        circle.style.top = event.clientY - 25 + "px"
+        circle.style.pointerEvents = "none";
+        document.body.append(circle)
+    })
+
+}
 export const moveCircle = () => {
-    document.addEventListener("mousemove", (e) => {
-        const circles = document.querySelectorAll(".circle")
-        if (circles.length > 0) {
-            let lastcircle = circles[circles.length - 1]
-            if (lastcircle.classList.contains("move")) {
-                lastcircle.style.left = e.clientX - 25 + "px"
-                lastcircle.style.top = e.clientY - 25 + "px"
+    document.addEventListener("mousemove", (event) => {
+        const lastCircle = document.querySelectorAll(".circle")[document.querySelectorAll(".circle").length - 1]
+        if (lastCircle != null) {
+            if (lastCircle.classList.contains("move")) {
+                lastCircle.style.left = event.clientX - 25 + "px"
+                lastCircle.style.top = event.clientY - 25 + "px"
+            } else {
+                const boxInfo = document.querySelector(".box").getBoundingClientRect()
+                const lastCircleInfo = lastCircle.getBoundingClientRect();
+                let newTop = event.clientY - 25;
+                let newLeft = event.clientX - 25;
+
+                if (newLeft < boxInfo.left + 1) {
+                    newLeft = boxInfo.left + 1;
+                } else if (newLeft + lastCircleInfo.width > boxInfo.right - 1) {
+                    newLeft = boxInfo.right - 1 - lastCircleInfo.width;
+                }
+
+                if (newTop < boxInfo.top + 1) {
+                    newTop = boxInfo.top + 1;
+                } else if (newTop + lastCircleInfo.height > boxInfo.bottom - 1) {
+                    newTop = boxInfo.bottom - 1 - lastCircleInfo.height;
+                }
+
+                lastCircle.style.top = newTop + "px";
+                lastCircle.style.left = newLeft + "px";
             }
         }
     })
-}
 
+}
 
 export const setBox = () => {
-    const box = document.createElement("div");
-    box.className = "box";
-    document.body.append(box);
-    document.addEventListener("mousemove", (e) => {
-        const boxRect = box.getBoundingClientRect();
-        const circles = document.querySelectorAll(".circle");
-        if (circles.length > 0) {
-            const lastCircle = circles[circles.length - 1];
-            const circleRect = lastCircle.getBoundingClientRect();
-            const isEntering =
-                circleRect.bottom < boxRect.bottom &&
-                circleRect.right < boxRect.right &&
-                circleRect.left > boxRect.left &&
-                circleRect.top > boxRect.top;
-            if (isEntering) {
-                isInside = true;
-                lastCircle.style.backgroundColor = "var(--purple)";
-            } else {
-                lastCircle.style.backgroundColor = isInside ? "var(--purple)" : "white";
-            }
-            if (isInside && isEntering) {
-                lastCircle.classList.add("move");
-            }
-            if (isInside && !isEntering) {
-                lastCircle.classList.remove("move");
-                lastCircle.style.left = `${Math.max(
-                    boxRect.left,
-                    Math.min(boxRect.right - 50, e.clientX - 25)
-                )}px`;
-                lastCircle.style.top = `${Math.max(
-                    boxRect.top,
-                    Math.min(boxRect.bottom - 50, e.clientY - 25)
-                )}px`;
-            }
-        }
-    })
-}
+    const box = document.createElement("div")
+    box.className = "box"
 
+    document.body.append(box)
+    const boxInfo = document.querySelector(".box").getBoundingClientRect()
+
+    box.addEventListener("mousemove", (event) => {
+        let lastCircle = document.querySelector(".move")
+        if (lastCircle != null) {
+            const lastCircleInfo = lastCircle.getBoundingClientRect();
+            console.log(lastCircleInfo.right, Math.ceil(boxInfo.right - 1))
+            if ((lastCircleInfo.bottom < Math.ceil(boxInfo.bottom - 1) && lastCircleInfo.top > Math.ceil(boxInfo.top + 1)) && (lastCircleInfo.right < Math.ceil(boxInfo.right - 1) && lastCircleInfo.left > Math.ceil(boxInfo.left + 1))) {
+                lastCircle.style.background = "var(--purple)"
+                lastCircle.classList.remove("move")
+            }
+
+        }
+
+    });
+
+}
