@@ -1,14 +1,16 @@
 export const pick = () => {
     //
-    const axisX = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
     //
     const lineX = document.createElementNS("http://www.w3.org/2000/svg", "line")
     lineX.setAttribute("y1", "0")
     lineX.setAttribute("y2", "100%")
+    lineX.id = "axisX"
     //
     const lineY = document.createElementNS("http://www.w3.org/2000/svg", "line")
     lineY.setAttribute("x1", "0")
     lineY.setAttribute("x2", "100%")
+    lineY.id = "axisY"
     //
     const hsl = document.createElement("div")
     hsl.className = "hsl"
@@ -19,9 +21,8 @@ export const pick = () => {
     const luminosity = document.createElement("div")
     luminosity.classList.add("text", "luminosity")
     //
-    axisX.append(lineX, lineY)
-    axisX.id = "axisX"
-    document.body.append(axisX, hsl, hue, luminosity)
+    svg.append(lineX, lineY)
+    document.body.append(svg, hsl, hue, luminosity)
     document.addEventListener("mousemove", (event) => {
         lineX.setAttribute("x1", event.clientX)
         lineX.setAttribute("x2", event.clientX)
