@@ -1,5 +1,3 @@
-const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-
 export const pick = () => {
     // Create elements for HSL display
     let hsl = document.createElement("div");
@@ -26,18 +24,18 @@ export const pick = () => {
     document.body.append(hsl, hue, luminosity, svg);
 
     document.body.addEventListener("mousemove", (event) => {
-        axisX.setAttribute("x1", Math.round(event.clientX));
-        axisX.setAttribute("x2", Math.round(event.clientX));
-        axisY.setAttribute("y1", Math.round(event.clientY));
-        axisY.setAttribute("y2", Math.round(event.clientY));
+        axisX.setAttribute("x1", event.clientX);
+        axisX.setAttribute("x2", event.clientX);
+        axisY.setAttribute("y1", event.clientY);
+        axisY.setAttribute("y2", event.clientY);
 
-        let x = Math.round(event.clientX) == 360 ? 360 : Math.round(event.clientX - randomInt(10, 20)) % 360; // Hue value, 0-360
-        let y = Math.round(event.clientY) == 100 ? 100 : Math.round(event.clientY) % 100; // Luminosity value, 0-100
+        let x = Math.round(event.clientX) % 360; // Hue value, 0-360
+        let y = Math.round(event.clientY) % 100; // Luminosity value, 0-100
 
         hsl.textContent = `hsl(${x}, 50%, ${y}%)`;
         hue.textContent = `hue\n${x}`;
         luminosity.textContent = `${y}\nluminosity`;
-        document.body.style.background = `hsl(${x}, 50%, ${y}%)`;
+        document.body.style.backgroundColor = `hsl(${x}, 50%, ${y}%)`;
     });
 
     document.body.addEventListener("click", () => {
