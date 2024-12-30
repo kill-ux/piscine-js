@@ -24,13 +24,13 @@ export const pick = () => {
     document.body.append(hsl, hue, luminosity, svg);
 
     document.body.addEventListener("mousemove", (event) => {
-        axisX.setAttribute("x1", event.clientX);
-        axisX.setAttribute("x2", event.clientX);
-        axisY.setAttribute("y1", event.clientY);
-        axisY.setAttribute("y2", event.clientY);
+        axisX.setAttribute("x1", Math.round(event.clientX));
+        axisX.setAttribute("x2", Math.round(event.clientX));
+        axisY.setAttribute("y1", Math.round(event.clientY));
+        axisY.setAttribute("y2", Math.round(event.clientY));
 
-        let x = event.clientX % 360; // Hue value, 0-360
-        let y = event.clientY % 100; // Luminosity value, 0-100
+        let x = Math.round(event.clientX) % 360; // Hue value, 0-360
+        let y = Math.round(event.clientY) % 100; // Luminosity value, 0-100
 
         hsl.textContent = `hsl(${x}, 50%, ${y}%)`;
         hue.textContent = `hue\n${x}`;
