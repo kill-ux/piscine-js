@@ -9,12 +9,11 @@ export const createCircle = () => {
         div.style.pointerEvents = "none"
         //
         let boxRect = document.getElementsByClassName("box")[0].getBoundingClientRect()
-        console.log(e.clientX - 50, boxRect.right)
         const isEntering =
-            e.clientX - 25 > boxRect.left &&
-            e.clientY - 25 > boxRect.top &&
-            e.clientX + 25 < boxRect.right &&
-            e.clientY + 25 < boxRect.bottom;
+            e.clientX - 25- 1 > boxRect.left  &&
+            e.clientY - 25 -1 > boxRect.top  &&
+            e.clientX + 25 < boxRect.right +1 &&
+            e.clientY + 25 < boxRect.bottom +1    ;
         if (isEntering) {
             div.style.backgroundColor = "var(--purple)"
         } else {
@@ -51,15 +50,13 @@ export const setBox = () => {
             const lastCircle = circles[circles.length - 1];
             const circleRect = lastCircle.getBoundingClientRect();
             const isEntering =
-                circleRect.bottom +1 < boxRect.bottom &&
-                circleRect.right +1  < boxRect.right &&
-                circleRect.left -1  > boxRect.left &&
-                circleRect.top -1 > boxRect.top;
+                circleRect.bottom + 1 < boxRect.bottom &&
+                circleRect.right + 1 < boxRect.right &&
+                circleRect.left - 1 > boxRect.left &&
+                circleRect.top - 1 > boxRect.top;
             if (isEntering) {
                 isInside = true;
                 lastCircle.style.backgroundColor = "var(--purple)";
-            } else {
-                lastCircle.style.backgroundColor = isInside ? "var(--purple)" : "white";
             }
             if (isInside && isEntering) {
                 lastCircle.classList.add("move");
@@ -68,7 +65,7 @@ export const setBox = () => {
                 lastCircle.classList.remove("move");
                 lastCircle.style.left = `${Math.max(
                     boxRect.left + 1,
-                    Math.min(boxRect.right - 50 - 1 , e.clientX - 25 - 1)
+                    Math.min(boxRect.right - 50 - 1, e.clientX - 25 - 1)
                 )}px`;
                 lastCircle.style.top = `${Math.max(
                     boxRect.top + 1,
