@@ -35,7 +35,7 @@ export const pick = () => {
         hsl.textContent = `hsl(${x}, 50%, ${y}%)`;
         hue.textContent = `hue\n${x}`;
         luminosity.textContent = `${y}\nluminosity`;
-        document.body.style.backgroundColor = `hsl(${x}, 50%, ${y}%)`;
+        document.body.style.background = `hsl(${x}, 50%, ${y}%)`;
     });
 
     document.body.addEventListener("click", () => {
