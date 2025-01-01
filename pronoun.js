@@ -23,3 +23,15 @@ const pronoun = (str) => {
   });
   return res;
 };
+
+console.log(
+  pronoun("I buy,\ni to,\nYOU buy,\nit have,\nIt buys,\nit is,\nyou go")
+);
+
+/*
+{
+    i: { word: ["buy", "to"], count: 2 },
+    you: { word: ["buy", "go"], count: 2 },
+    it: { word: ["have", "buys", "is"], count: 3 },
+  }
+*/
