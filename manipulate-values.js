@@ -21,8 +21,7 @@ const filterValues = (nut, func) => {
 const mapValues = (nut, func) => {
   const result = {};
   Object.keys(nut).forEach((key) => {
-    const value = func(nut[key]);
-    result[key] = value;
+    result[key] = func(nut[key]);
   });
   return result;
 };
