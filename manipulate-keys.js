@@ -34,7 +34,7 @@ const mapKeys = (nut, func) => {
 const reduceKeys = (nut, func, acc = "") => {
   let result = acc;
   Object.keys(nut).forEach((key) => {
-    if (result == "") {
+    if (result === "") {
       result = key;
     } else {
       result = func(result, key);
@@ -42,4 +42,3 @@ const reduceKeys = (nut, func, acc = "") => {
   });
   return result;
 };
-
