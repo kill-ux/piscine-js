@@ -21,7 +21,7 @@ const filterKeys = (nut, func) => {
 const mapKeys = (nut, func) => {
   const result = {};
   Object.keys(nut).forEach((key) => {
-    result[key] = nut[func(key)];
+    result[func(key)] = nut[key];
   });
   return result;
 };
@@ -42,3 +42,4 @@ const reduceKeys = (nut, func, acc = "") => {
   });
   return result;
 };
+
