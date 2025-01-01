@@ -32,10 +32,10 @@ const mapValues = (nut, func) => {
  * @param {{}} nut
  * @param {Function} func
  */
-const reduceValues = (nut, func) => {
-  let result = 0;
+const reduceValues = (nut, func , acc = 0) => {
+  let result = acc;
   Object.keys(nut).forEach((key) => {
-    result = func(nut[key],result,0);
+    result = func(result,nut[key]);
   });
   return result;
 };
