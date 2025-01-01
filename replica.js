@@ -2,11 +2,12 @@ const replica = (obj, ...objs) => {
   const res = { ...obj };
   objs.forEach((obj2) => {
     Object.keys(obj2).forEach((key) => {
-      res[key] = obj2[key];
+      if (typeof res[key] == "object") {
+        res[key] = replica(res[key], obj2[key]);
+      } else {
+        res[key] = obj2[key];
+      }
     });
   });
   return res;
 };
-
-
-
