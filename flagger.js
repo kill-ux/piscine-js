@@ -24,22 +24,15 @@ const flags = (obj) => {
       }
     }
   });
-  obj.help.forEach((key) => {
-    if (res.description == "") {
-      res.description = `-${key[0]}, --${key}: ${obj[key]}`;
-    } else {
-      res.description = `${res.description}\n-${key[0]}, --${key}: ${obj[key]}`;
-    }
-  });
+  if (obj.help) {
+    obj.help.forEach((key) => {
+      if (res.description == "") {
+        res.description = `-${key[0]}, --${key}: ${obj[key]}`;
+      } else {
+        res.description = `${res.description}\n-${key[0]}, --${key}: ${obj[key]}`;
+      }
+    });
+  }
 
   return res;
 };
-
-console.log(
-  flags({
-    invert: "inverts and object",
-    "convert-map": "converts the object to an array",
-    assign: "uses the function assign - assign to target object",
-    help: ["assign", "invert"],
-  })
-);
