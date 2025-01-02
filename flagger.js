@@ -4,7 +4,7 @@
  */
 const flags = (obj) => {
   const res = { alias: { h: "help" }, description: "" };
-  Object.keys(obj).forEach((key) => {
+  Object.keys(obj).reverse().forEach((key) => {
     if (obj.help != key) {
       res.alias[key[0]] = key;
     }
@@ -17,7 +17,9 @@ const flags = (obj) => {
             obj[res.alias[key]]
           }`;
         } else {
-          res.description =`${res.description}\n-${key}, --${res.alias[key]}: ${obj[res.alias[key]]}`;
+          res.description = `${res.description}\n-${key}, --${
+            res.alias[key]
+          }: ${obj[res.alias[key]]}`;
         }
       }
     }
