@@ -28,3 +28,11 @@ const flags = (obj) => {
   return res;
 };
 
+console.log(
+  flags({
+    invert: "inverts and object",
+    "convert-map": "converts the object to an array",
+    assign: "uses the function assign - assign to target object",
+    help: ["assign", "invert"],
+  })
+);
