@@ -17,14 +17,7 @@ const flags = (obj) => {
             obj[res.alias[key]]
           }`;
         } else {
-          res.description = [
-            ...(Array.isArray(res.description)
-              ? res.description
-              : [res.description]),
-          ];
-          res.description.push(
-            `-${key}, --${res.alias[key]}: ${obj[res.alias[key]]}`
-          );
+          res.description =`${res.description}\n-${key}, --${res.alias[key]}: ${obj[res.alias[key]]}`;
         }
       }
     }
@@ -33,10 +26,3 @@ const flags = (obj) => {
   return res;
 };
 
-console.log(
-  flags({
-    invert: "inverts and object",
-    "convert-map": "converts the object to an array",
-    assign: "uses the function assign - assign to target object",
-  })
-);
