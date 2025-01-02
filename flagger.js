@@ -5,7 +5,7 @@
 const flags = (obj) => {
   const res = { alias: { h: "help" }, description: "" };
   Object.keys(obj).forEach((key) => {
-    if (obj.help != key) {
+    if ("help" != key) {
       res.alias[key[0]] = key;
     }
   });
