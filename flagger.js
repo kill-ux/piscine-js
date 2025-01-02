@@ -28,17 +28,3 @@ const flags = (obj) => {
 
   return res;
 };
-
-flags({
-  invert: "inverts and object",
-  "convert-map": "converts the object to an array",
-  assign: "uses the function assign - assign to target object",
-  help: ["assign", "invert"],
-});
-
-/*
-{
-  alias: { h: 'help', m: 'multiply', d: 'divide'}
-  description: '-d, --divide: divides the values',
-}
-*/
