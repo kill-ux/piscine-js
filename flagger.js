@@ -32,4 +32,3 @@ const flags = (obj) => {
 
   return res;
 };
-
