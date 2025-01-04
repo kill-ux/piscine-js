@@ -28,7 +28,7 @@ const timeout = (delay, callback) => {
     }, delay);
     return await callback(...args).then((value) => {
       if (err) {
-        return err;
+        throw err;
       } else {
         return value;
       }
@@ -36,3 +36,19 @@ const timeout = (delay, callback) => {
   };
 };
 
+const r = Math.random().toString(36).slice(2);
+const failNTimes =
+  (n) =>
+  async (...v) =>
+    --n < 0 ? v : Promise.reject(Error(`x:${v}`));
+
+const delayed =
+  (delay) =>
+  (...v) =>
+    new Promise((s) => setTimeout(s, delay, v));
+
+const a = async () => {
+  console.log(await timeout(10, delayed(5))(r));
+};
+
+a();
