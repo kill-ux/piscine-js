@@ -36,6 +36,23 @@ const timeout = (delay, callback) => {
   };
 };
 
+/*
+const timeout = (delay, callback) => {
+    return async (...args) => {
+        let err = new Promise((rej) => {
+            setTimeout(rej, delay, "err");
+        });
+        let call = new Promise((res) => {
+            res(callback(...args));
+        });
+        return Promise.race([err, call])
+            .then((value) => value)
+            .catch(() => { throw Error("timeout") })
+
+    }
+}
+ */
+
 const r = Math.random().toString(36).slice(2);
 const failNTimes =
   (n) =>
