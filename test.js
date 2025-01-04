@@ -1,14 +1,9 @@
 const test = () => {
   let timeout
   timeout = setInterval(function (){
-    console.log("aaaaaa")
-    console.log("aaaaaa")
-    console.log("aaaaaa")
-    console.log(this)
-    this["_repeat"] = null
-    timeout = undefined
-    console.log(this)
-    console.log("bbbbbb")
+    console.log("aaaaaaaaa")
+    clearInterval(timeout)
+    console.log("bbbbbbbbbbb")
   },0)
 }
 
