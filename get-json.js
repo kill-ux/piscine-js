@@ -14,40 +14,9 @@ const getJSON = async (path, params) => {
       return read;
     })
     .then((v) => {
-      return v.data || new Error(v.error);
-    })
-    .catch((err) => console.log(err));
+      if (v.error) {
+        throw new Error(v.error);
+      }
+      return v.data;
+    });
 };
-
-const fakeFetch = async ({ data, error, ...opts } = {}) => ({
-  ok: !opts.status,
-  type: "basic",
-  status: 200,
-  statusText: "OK",
-  json: async () => ({ data, error }),
-  text: async () => JSON.stringify({ data, error }),
-  ...opts,
-});
-
-// // const a = async () => {
-// //   const error = `oops: ${Math.random()}`;
-// //   fetch = (url) => fakeFetch({ url, error });
-
-// //   console.log(await getJSON("/", { q: 1 }).then((err) => err.message), error);
-// // };
-
-// // const a = async () => {
-
-// // fetch = (url) =>
-// //     fakeFetch({ url, status: 500, statusText: 'Internal Server Error' })
-
-// //   return eq(
-// //     await getJSON('/', { q: 1 }).then(
-// //       () => Promise.reject(Error('Should fail')),
-// //       (err) => err.message
-// //     ),
-// //     'Internal Server Error'
-// //   )
-// //   };
-
-// a();
