@@ -7,7 +7,7 @@ const isWinner = async (country) => {
     .getWinner(country)
     .then((data) => {
       if (data.continent != "Europe")
-        return `${country} is not what we are looking for because of the continent"`;
+        return `${country} is not what we are looking for because of the continent`;
       return db.getResults(data.id);
     })
     .then((tab) => {
