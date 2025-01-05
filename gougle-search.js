@@ -15,7 +15,7 @@ const queryServers = (serverName, q) => {
 const gougleSearch = (q) => {
   const time = new Promise((_, rej) => {
     setTimeout(() => {
-      rej(Error("timout"));
+      rej(Error("timeout"));
     }, 80);
   });
   const result = Promise.all([
