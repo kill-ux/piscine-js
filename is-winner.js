@@ -3,8 +3,8 @@
  *
  * @param {string} country
  */
-const isWinner = async (country) => {
-  return await db
+const isWinner = (country) => {
+  return db
     .getWinner(country)
     .then((data) => {
       if (data.continent != "Europe")
