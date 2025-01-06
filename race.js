@@ -6,8 +6,6 @@ const race = (promises) =>
   new Promise((resolve, reject) => {
     if (promises.length > 0) {
       promises.forEach((promise) => promise.then(resolve, reject));
-    } else {
-      while (true) {}
     }
   });
 
