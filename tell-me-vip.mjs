@@ -5,7 +5,7 @@ try {
   let p = process.argv[2] || ".";
   let files = await readdir(p);
   let result = [];
-  writeFile("vip.txt","");
+  writeFile("vip.txt", "");
   let res = files.map(async (file) => {
     let data = await readFile(path.join(p, file), { encoding: "utf-8" });
     const answer = JSON.parse(data).answer.toLowerCase();
@@ -15,11 +15,11 @@ try {
         Name[0] ? Name[0].split(".")[0] : ""
       }`;
       result.push(content);
-      let data = "";
+      let data = [];
       result.sort().forEach((value, index) => {
-        data += `${index + 1}. ${value}`;
+        data.push(`${index + 1}. ${value}`);
       });
-      data = data.join("\n")
+      data = data.join("\n");
       writeFile("vip.txt", data);
     }
   });
