@@ -21,7 +21,7 @@ try {
       writeFile("vip.txt", data);
     }
   });
-  writeFile("vip.txt", "");
+  writeFile("vip.txt");
 } catch (error) {
   console.log(error.message);
 }
