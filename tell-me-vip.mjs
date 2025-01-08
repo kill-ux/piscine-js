@@ -1,11 +1,12 @@
 import { readdir, readFile, writeFile } from "fs/promises";
+import path from "path";
 
 try {
-  let path = process.argv[2] || ".";
-  let files = await readdir(path);
+  let p = process.argv[2] || ".";
+  let files = await readdir(p);
   let res = files
     .filter(async (file) => {
-      const data = await readFile(file, { encoding: "utf-8" });
+      let data = await readFile(path.join(p, file), { encoding: "utf-8" });
       const answer = JSON.parse(data).answer.toLowerCase();
       return answer == "yes";
     })
@@ -15,7 +16,7 @@ try {
         Name[0] ? Name[0].split(".")[0] : ""
       }`;
     });
-  let data;
+  let data = "";
   res.sort().forEach((value, index) => {
     data += `${index + 1}. ${value}\n`;
   });
