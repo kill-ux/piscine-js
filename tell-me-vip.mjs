@@ -17,8 +17,9 @@ try {
       result.push(content);
       let data = "";
       result.sort().forEach((value, index) => {
-        data += `${index + 1}. ${value}\n`;
+        data += `${index + 1}. ${value}`;
       });
+      data = data.join("\n")
       writeFile("vip.txt", data);
     }
   });
