@@ -5,9 +5,10 @@ try {
   let p = process.argv[2] || ".";
   let files = await readdir(p);
   let result = [];
+  writeFile("vip.txt","");
   let res = files.map(async (file) => {
     let data = await readFile(path.join(p, file), { encoding: "utf-8" });
-    const answer = await JSON.parse(data).answer.toLowerCase();
+    const answer = JSON.parse(data).answer.toLowerCase();
     if (answer == "yes") {
       const Name = file.split("_");
       const content = `${Name[1] ? Name[1].split(".")[0] : ""} ${
@@ -21,7 +22,6 @@ try {
       writeFile("vip.txt", data);
     }
   });
-  writeFile("vip.txt");
 } catch (error) {
   console.log(error.message);
 }
