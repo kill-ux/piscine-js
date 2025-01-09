@@ -4,12 +4,13 @@ import path from "path";
 let guests;
 try {
   guests = await readdir("guests");
+  guests = guests.map((file) => file.toLowerCase())
 } catch (error) {
   console.log(error.message);
 }
 
 const server = createServer(async (req, res) => {
-  const nemFile = req.url.slice(1);
+  const nemFile = req.url.slice(1).toLowerCase();
   if (guests == undefined) {
     res.writeHead(500, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: "server failed" }));
@@ -32,7 +33,6 @@ const server = createServer(async (req, res) => {
   } catch (error) {
     res.writeHead(500, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: "server failed" }));
-    return;
   }
 });
 
