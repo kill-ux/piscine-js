@@ -8,6 +8,7 @@ const server = createServer(async (req, res) => {
     guests = await readdir("guests");
     guests = guests.map((file) => file.toLowerCase());
   } catch (error) {
+    console.error("Failed to read guests directory:", error.message);
     res.writeHead(500, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: "server failed" }));
     return;
@@ -35,3 +36,4 @@ const server = createServer(async (req, res) => {
 
 console.log("http://localhost:5000/");
 server.listen("5000");
+
