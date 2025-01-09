@@ -14,7 +14,6 @@ const server = createServer(async (req, res) => {
   }
 
   const nemFile = req.url.slice(1).toLowerCase();
-  console.log(!guests.includes(nemFile + ".json"));
   if (!guests.includes(nemFile + ".json")) {
     res.writeHead(404, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: "guest not found" }));
