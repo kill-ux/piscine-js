@@ -2,12 +2,12 @@ import { readdir, readFile } from "fs/promises";
 import { createServer } from "http";
 import path from "path";
 
-const GUESTS_DIR = "guests"; // Directory containing guest JSON files
+const GUESTS_DIR = "guests";
 const PORT = 5000;
 
 const server = createServer(async (req, res) => {
-  let nameFile = req.url.slice(1);
   try {
+    const nameFile = req.url.slice(1);
     const guests = await readdir(GUESTS_DIR);
     const exactName = guests.find(
       (file) => file.toLowerCase() === `${nameFile.toLowerCase()}.json`
