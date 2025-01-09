@@ -34,8 +34,8 @@ const server = createServer(async (req, res) => {
       res.writeHead(500, { "content-type": "application/json" });
       res.end(JSON.stringify({ error: "server failed" }));
     }
-  });
-  if (!event) {
+  },);
+  if (req.headers["content-length"] == 0 || req.headers["content-length"] == undefined) {
     res.end();
   }
 });
