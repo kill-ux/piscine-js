@@ -15,7 +15,7 @@ const server = createServer(async (req, res) => {
     req.on("data",async (data) => {
       console.log();
       await writeFile(path.join(GUESTS_DIR,req.url.slice(1)+".json"), data);
-      res.writeHead(200, { "content-type": "application/json" });
+      res.writeHead(201, { "content-type": "application/json" });
       res.end(data);
     });
   } catch (error) {
