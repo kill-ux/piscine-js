@@ -23,7 +23,9 @@ const server = createServer(async (req, res) => {
     return;
   }
   const name = req.url.slice(1);
+  let event;
   req.on("data", async (data) => {
+    event = true;
     try {
       await writeFile(path.join(GUESTS_DIR, name + ".json"), data);
       res.writeHead(201, { "content-type": "application/json" });
@@ -33,8 +35,11 @@ const server = createServer(async (req, res) => {
       res.end(JSON.stringify({ error: "server failed" }));
     }
   });
+  if (!event) {
+    res.end();
+  }
 });
 
 server.listen(PORT, () =>
-  console.log(`Server running on http://localhost:${5000}`)
+  console.log(`Server running on http://localhost:${PORT}`)
 );
