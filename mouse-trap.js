@@ -46,36 +46,35 @@ export const moveCircle = () => {
         let newTop = mouse.clientY - 25;
         let newLeft = mouse.clientX - 25;
 
-        if (newLeft < Math.ceil(boxInfo.left) + 1) {
-          newLeft = Math.ceil(boxInfo.left) + 1;
-        } else if (
-          newLeft + lastCircleInfo.width >
-          Math.floor(boxInfo.right) - 1
-        ) {
-          newLeft = Math.floor(boxInfo.right) - 1 - lastCircleInfo.width;
-        }
-
-        if (newTop < Math.ceil(boxInfo.top) + 1) {
-          newTop = Math.ceil(boxInfo.top) + 1;
-        } else if (
-          newTop + lastCircleInfo.height >
-          Math.floor(boxInfo.bottom) - 1
-        ) {
-          newTop = Math.floor(boxInfo.bottom) - 1 - lastCircleInfo.height;
-        }
-
-        circle.style.top = newTop + "px";
-        circle.style.left = newLeft + "px";
-        // if (isInside) {
-        //   circle.style.top = `${Math.max(
-        //     Math.ceil(boxRect.top + 1),
-        //     Math.min(Math.floor(boxRect.bottom - 51), mouse.clientY - 25)
-        //   )}px`;
-        //   circle.style.left = `${Math.max(
-        //     Math.ceil(boxRect.left + 1),
-        //     Math.min(Math.floor(boxRect.right - 51), mouse.clientX - 25)
-        //   )}px`;
+        // if (newLeft < Math.ceil(boxInfo.left) + 1) {
+        //   newLeft = Math.ceil(boxInfo.left) + 1;
+        // } else if (
+        //   newLeft + lastCircleInfo.width >
+        //   Math.floor(boxInfo.right) - 1
+        // ) {
+        //   newLeft = Math.floor(boxInfo.right) - 1 - lastCircleInfo.width;
         // }
+
+        // if (newTop < Math.ceil(boxInfo.top) + 1) {
+        //   newTop = Math.ceil(boxInfo.top) + 1;
+        // } else if (
+        //   newTop + lastCircleInfo.height >
+        //   Math.floor(boxInfo.bottom) - 1
+        // ) {
+        //   newTop = Math.floor(boxInfo.bottom) - 1 - lastCircleInfo.height;
+        // }
+
+        // circle.style.top = newTop + "px";
+        // circle.style.left = newLeft + "px";
+        //
+        circle.style.top = `${Math.max(
+          Math.ceil(boxInfo.top) + 1,
+          Math.min(Math.floor(boxInfo.bottom) - 51, mouse.clientY - 25)
+        )}px`;
+        circle.style.left = `${Math.max(
+          Math.ceil(boxInfo.left + 1),
+          Math.min(Math.floor(boxInfo.right) - 51, mouse.clientX - 25)
+        )}px`;
       }
     }
   });
