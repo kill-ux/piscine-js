@@ -5,10 +5,10 @@ export const createCircle = () => {
     div.classList.add("circle", "move");
     const boxRect = document.querySelector(".box").getBoundingClientRect();
     const isEntery =
-      boxRect.top < event.clientY - 25 &&
-      boxRect.left < event.clientX - 25 &&
-      boxRect.bottom > event.clientY + 25 &&
-      boxRect.right > event.clientX + 25;
+      Math.ceil(boxRect.top) < event.clientY - 25 &&
+      Math.ceil(boxRect.left) < event.clientX - 25 &&
+      Math.floor(boxRect.bottom) > event.clientY + 25 &&
+      Math.floor(boxRect.right) > event.clientX + 25;
     div.style.top = `${event.clientY - 25}px`;
     div.style.left = `${event.clientX - 25}px`;
     if (isEntery) {
@@ -30,22 +30,22 @@ export const moveCircle = () => {
       circle.style.top = `${mouse.clientY - 25}px`;
       circle.style.left = `${mouse.clientX - 25}px`;
       const isEntery =
-        boxRect.top < circleRect.top &&
-        boxRect.left < circleRect.left &&
-        boxRect.bottom > circleRect.bottom &&
-        boxRect.right > circleRect.right;
+        Math.ceil(boxRect.top) < circleRect.top &&
+        Math.ceil(boxRect.left) < circleRect.left &&
+        Math.floor(boxRect.bottom) > circleRect.bottom &&
+        Math.floor(boxRect.right) > circleRect.right;
       if (isEntery) {
         isInside = true;
         circle.style.background = "var(--purple)";
       }
       if (isInside) {
         circle.style.top = `${Math.max(
-          boxRect.top + 1,
-          Math.min(boxRect.bottom - 51, mouse.clientY - 25)
+          Math.ceil(boxRect.top + 1),
+          Math.min(Math.floor(boxRect.bottom - 51), mouse.clientY - 25)
         )}px`;
         circle.style.left = `${Math.max(
-          boxRect.left + 1,
-          Math.min(boxRect.right - 51, mouse.clientX - 25)
+          Math.ceil(boxRect.left + 1),
+          Math.min(Math.floor(boxRect.right - 51), mouse.clientX - 25)
         )}px`;
       }
     }
